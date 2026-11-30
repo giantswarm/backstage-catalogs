@@ -5,7 +5,9 @@
 # connector. The portal refuses such a sign-in when no catalog User matches
 # the GitHub login (giantswarm/backstage#3453), and the staff users in
 # giantswarm/backstage-catalogs-private come from Personio, which has no test
-# accounts. Remove an entry when its account is deleted.
+# accounts. Every portal that reads catalogs/*.yaml lists these users, customer
+# portals too, so keep the names and descriptions general. Remove an entry when
+# its account is deleted.
 #
 
 ---
@@ -13,12 +15,12 @@ apiVersion: backstage.io/v1alpha1
 kind: User
 metadata:
     name: gs-agent-platform-test-a
-    description: Test account of the Agent Platform organization agent-platform-test-a on graveler.
+    description: Giant Swarm test account of the Agent Platform.
     annotations:
         github.com/user-id: "345377256"
         github.com/user-login: gs-agent-platform-test-a
 spec:
     profile:
-        displayName: Agent Platform test A (bot)
+        displayName: Agent Platform test account A
         picture: https://avatars.githubusercontent.com/u/345377256?v=4
     memberOf: []
