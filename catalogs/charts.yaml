@@ -40,8 +40,8 @@ metadata:
         backstage.io/kubernetes-id: agent-platform
         backstage.io/source-location: url:https://github.com/giantswarm/agent-platform
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/agent-platform/tree/main
-        giantswarm.io/helmchart-app-versions: 4.185.2
-        giantswarm.io/helmchart-versions: 4.185.2
+        giantswarm.io/helmchart-app-versions: 4.186.0
+        giantswarm.io/helmchart-versions: 4.186.0
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/agent-platform
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/agent-platform
@@ -65,8 +65,8 @@ metadata:
         backstage.io/kubernetes-id: agent-platform
         backstage.io/source-location: url:https://github.com/giantswarm/agent-platform
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/agent-platform/tree/main
-        giantswarm.io/helmchart-app-versions: 4.185.2
-        giantswarm.io/helmchart-versions: 4.185.2
+        giantswarm.io/helmchart-app-versions: 4.186.0
+        giantswarm.io/helmchart-versions: 4.186.0
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/agent-platform-connectivity
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/agent-platform
@@ -789,7 +789,7 @@ metadata:
         backstage.io/source-location: url:https://github.com/giantswarm/cilium-app
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/cilium-app/tree/main
         giantswarm.io/helmchart-app-versions: 1.20.5
-        giantswarm.io/helmchart-versions: 1.8.1
+        giantswarm.io/helmchart-versions: 1.9.0
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/cilium
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/cilium/1/light.svg
         github.com/project-slug: giantswarm/cilium-app
@@ -2356,8 +2356,8 @@ metadata:
         backstage.io/kubernetes-id: skill-manager
         backstage.io/source-location: url:https://github.com/giantswarm/skill-manager
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/skill-manager/tree/main
-        giantswarm.io/helmchart-app-versions: 0.4.6
-        giantswarm.io/helmchart-versions: 0.4.6
+        giantswarm.io/helmchart-app-versions: 0.4.7
+        giantswarm.io/helmchart-versions: 0.4.7
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/skill-manager
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/skill-manager
