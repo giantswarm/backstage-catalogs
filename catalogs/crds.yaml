@@ -1930,7 +1930,7 @@ spec:
                                   Region is the SigV4 signing region. It must match the region in URL,
                                   because the signature's credential scope is checked against the
                                   endpoint. This is not the region the backend operates in — that is
-                                  MCPServerSpec.Meta.
+                                  MCPServerSpec.RequestMeta.
                                 type: string
                               roleArn:
                                 description: |-
@@ -1943,9 +1943,25 @@ spec:
                                   hostname label of URL, which is how AWS's own clients derive it:
                                   aws-mcp.eu-central-1.api.aws signs as service "aws-mcp".
                                 type: string
+                              sourceIdentity:
+                                description: |-
+                                  SourceIdentity "caller" uses separate role sessions per caller and sets the
+                                  caller's subject as the session's STS source identity, so CloudTrail
+                                  records who made each call and a trust policy can require it through
+                                  sts:SourceIdentity. A request with no caller, such as the initialize
+                                  muster sends on connect, carries "muster-aggregator". Every caller still
+                                  gets RoleARN's permissions. Both muster's identity policy and RoleARN's
+                                  trust policy must allow sts:SetSourceIdentity, or AssumeRole fails.
+                                enum:
+                                - caller
+                                type: string
                             required:
                             - region
                             type: object
+                            x-kubernetes-validations:
+                            - message: 'sourceIdentity needs roleArn: STS sets a source identity
+                                only when a role is assumed'
+                              rule: '!has(self.sourceIdentity) || has(self.roleArn)'
                           tokenExchange:
                             description: |-
                               TokenExchange enables SSO via RFC 8693 Token Exchange for cross-cluster SSO.
@@ -2006,7 +2022,8 @@ spec:
                                   Required for a person's exchange. A delegated caller's exchange sends
                                   none: it goes to the Dex that issued the delegated token, which verifies
                                   it with its own keys, so a server only delegated callers reach may leave
-                                  it empty.
+                                  it empty. With IDJAG it is optional: unset, each request names the
+                                  connector the person signed in through, read from the Dex subject.
                                   Example: "cluster-a-dex"
                                 pattern: ^[a-zA-Z][a-zA-Z0-9_-]*$
                                 type: string
@@ -2014,7 +2031,7 @@ spec:
                                 description: |-
                                   DexTokenEndpoint is the URL used to connect to the remote cluster's Dex token endpoint.
                                   This may differ from the issuer URL when access goes through a proxy.
-                                  Required when Enabled is true.
+                                  Required when Enabled is true and IDJAG is unset.
                                   Example: https://dex.cluster-b.example.com/token (direct)
                                   Example: https://dex-cluster.proxy.example.com/token (via proxy)
                                 pattern: ^https://[^\s/$.?#].[^\s]*$
@@ -2033,12 +2050,42 @@ spec:
                                   Example: https://dex.cluster-b.example.com
                                 pattern: ^https://[^\s/$.?#].[^\s]*$
                                 type: string
+                              idJAG:
+                                description: IDJAG obtains the backend's own access token
+                                  with an identity assertion grant.
+                                properties:
+                                  clientId:
+                                    description: |-
+                                      ClientID is muster's private_key_jwt client at the backend. It defaults to
+                                      the URL of muster's ID-JAG Client ID Metadata Document; set it only for a
+                                      backend that registered muster under another client ID.
+                                    type: string
+                                  issuer:
+                                    description: Issuer is the exact backend issuer, including
+                                      any trailing slash.
+                                    pattern: ^https://
+                                    type: string
+                                  resource:
+                                    description: Resource is the RFC 8707 identifier served
+                                      by this backend.
+                                    pattern: ^https://
+                                    type: string
+                                required:
+                                - issuer
+                                - resource
+                                type: object
                               scopes:
-                                default: openid profile email groups
-                                description: Scopes are the scopes to request for the exchanged
-                                  token.
+                                description: |-
+                                  Scopes are permissions at the target authorization server. With IDJAG,
+                                  these are backend permissions; empty leaves the IdP's default policy.
+                                  Legacy ID-token exchanges default to "openid profile email groups" at runtime.
                                 type: string
                             type: object
+                            x-kubernetes-validations:
+                            - message: ID-JAG requires enabled exchange; it uses muster's
+                                own Dex endpoints and credentials
+                              rule: '!has(self.idJAG) || (self.enabled && !has(self.dexTokenEndpoint)
+                                && !has(self.expectedIssuer) && !has(self.clientCredentialsSecretRef))'
                           type:
                             default: none
                             description: |-
@@ -2101,6 +2148,13 @@ spec:
                             && !has(self.authorizationServer) && (!has(self.providerApps)
                             || size(self.providerApps) == 0) && (!has(self.requiredAudiences)
                             || size(self.requiredAudiences) == 0))'
+                        - message: ID-JAG requires type oauth without forwarding, requiredAudiences
+                            or providerApps
+                          rule: '!has(self.tokenExchange) || !has(self.tokenExchange.idJAG)
+                            || (self.type == ''oauth'' && !(has(self.forwardToken) && self.forwardToken)
+                            && !(has(self.forwardIdentity) && self.forwardIdentity) && (!has(self.requiredAudiences)
+                            || size(self.requiredAudiences) == 0) && (!has(self.providerApps)
+                            || size(self.providerApps) == 0))'
                       autoStart:
                         default: false
                         description: |-

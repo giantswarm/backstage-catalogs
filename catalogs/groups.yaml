@@ -20,7 +20,6 @@ spec:
     parent: employees
     members:
         - QuantumEnigmaa
-        - Rotfuks
         - TheoBrigitte
 ---
 apiVersion: backstage.io/v1alpha1
@@ -220,26 +219,3 @@ spec:
         picture: https://avatars.githubusercontent.com/t/7258682?s=116&v=4
     children: []
     parent: employees
----
-apiVersion: backstage.io/v1alpha1
-kind: Group
-metadata:
-    name: team-up
-    title: Team Up
-    description: Admin, People Ops, Marketing, Design, Events... all your needs
-    annotations:
-        grafana/dashboard-selector: tags @> 'owner:team-up'
-spec:
-    type: team
-    profile:
-        displayName: Team Up
-        picture: https://avatars.githubusercontent.com/t/11225470?s=116&v=4
-    children: []
-    parent: employees
-    members:
-        - JoshOlsonKerrigan
-        - TheaMarie
-        - annaloew
-        - lyind
-        - morotki
-        - tommyhobin
