@@ -63,8 +63,8 @@ metadata:
         backstage.io/kubernetes-id: agent-platform
         backstage.io/source-location: url:https://github.com/giantswarm/agent-platform
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/agent-platform/tree/main
-        giantswarm.io/helmchart-app-versions: 4.198.1
-        giantswarm.io/helmchart-versions: 4.198.1
+        giantswarm.io/helmchart-app-versions: 4.200.0
+        giantswarm.io/helmchart-versions: 4.200.0
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/agent-platform
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/agent-platform
@@ -88,8 +88,8 @@ metadata:
         backstage.io/kubernetes-id: agent-platform
         backstage.io/source-location: url:https://github.com/giantswarm/agent-platform
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/agent-platform/tree/main
-        giantswarm.io/helmchart-app-versions: 4.198.1
-        giantswarm.io/helmchart-versions: 4.198.1
+        giantswarm.io/helmchart-app-versions: 4.200.0
+        giantswarm.io/helmchart-versions: 4.200.0
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/agent-platform-connectivity
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/agent-platform
@@ -113,8 +113,8 @@ metadata:
         backstage.io/kubernetes-id: agent-platform-operator
         backstage.io/source-location: url:https://github.com/giantswarm/agent-platform-operator
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/agent-platform-operator/tree/main
-        giantswarm.io/helmchart-app-versions: 0.8.4
-        giantswarm.io/helmchart-versions: 0.8.4
+        giantswarm.io/helmchart-app-versions: 0.9.2
+        giantswarm.io/helmchart-versions: 0.9.2
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/agent-platform-operator
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/agent-platform-operator
@@ -857,12 +857,12 @@ metadata:
     description: Cilium ServiceMonitors
     annotations:
         application.giantswarm.io/audience: all
-        application.giantswarm.io/managed: "false"
+        application.giantswarm.io/managed: "true"
         backstage.io/kubernetes-id: cilium-servicemonitors-app
         backstage.io/source-location: url:https://github.com/giantswarm/cilium-servicemonitors-app
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/cilium-servicemonitors-app/tree/main
-        giantswarm.io/helmchart-app-versions: 0.2.0
-        giantswarm.io/helmchart-versions: 0.2.0
+        giantswarm.io/helmchart-app-versions: 0.3.0
+        giantswarm.io/helmchart-versions: 0.3.0
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/cilium-servicemonitors
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/cilium/1/dark.svg
         github.com/project-slug: giantswarm/cilium-servicemonitors-app
@@ -887,7 +887,7 @@ metadata:
         backstage.io/source-location: url:https://github.com/giantswarm/cloudwatch-exporter-app
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/cloudwatch-exporter-app/tree/main
         giantswarm.io/helmchart-app-versions: v0.68.0
-        giantswarm.io/helmchart-versions: 0.1.4
+        giantswarm.io/helmchart-versions: 0.1.5
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/cloudwatch-exporter
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/cloudwatch-exporter-app
@@ -936,8 +936,8 @@ metadata:
         backstage.io/kubernetes-id: connector-manager
         backstage.io/source-location: url:https://github.com/giantswarm/connector-manager
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/connector-manager/tree/main
-        giantswarm.io/helmchart-app-versions: 0.1.4
-        giantswarm.io/helmchart-versions: 0.1.4
+        giantswarm.io/helmchart-app-versions: 0.1.5
+        giantswarm.io/helmchart-versions: 0.1.5
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/connector-manager
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/connector-manager
@@ -1557,7 +1557,7 @@ metadata:
         backstage.io/kubernetes-id: helm-mcp-lib
         backstage.io/source-location: url:https://github.com/giantswarm/helm-mcp-lib
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/helm-mcp-lib/tree/main
-        giantswarm.io/helmchart-versions: 0.5.3
+        giantswarm.io/helmchart-versions: 0.7.1
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/helm-mcp-lib
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/helm-mcp-lib
@@ -2105,8 +2105,8 @@ metadata:
         backstage.io/kubernetes-id: muster
         backstage.io/source-location: url:https://github.com/giantswarm/muster
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/muster/tree/main
-        giantswarm.io/helmchart-app-versions: 5.74.1
-        giantswarm.io/helmchart-versions: 5.74.1
+        giantswarm.io/helmchart-app-versions: 5.76.2
+        giantswarm.io/helmchart-versions: 5.76.2
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/muster
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/muster/1/light.svg
         github.com/project-slug: giantswarm/muster
@@ -2130,8 +2130,8 @@ metadata:
         backstage.io/kubernetes-id: muster
         backstage.io/source-location: url:https://github.com/giantswarm/muster
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/muster/tree/main
-        giantswarm.io/helmchart-app-versions: 5.74.1
-        giantswarm.io/helmchart-versions: 5.74.1
+        giantswarm.io/helmchart-app-versions: 5.76.2
+        giantswarm.io/helmchart-versions: 5.76.2
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/muster-crds
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/muster/1/light.svg
         github.com/project-slug: giantswarm/muster
@@ -2377,8 +2377,8 @@ metadata:
         backstage.io/kubernetes-id: security-bundle
         backstage.io/source-location: url:https://github.com/giantswarm/security-bundle
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/security-bundle/tree/main
-        giantswarm.io/helmchart-app-versions: 2.6.0
-        giantswarm.io/helmchart-versions: 2.6.0
+        giantswarm.io/helmchart-app-versions: 2.7.0
+        giantswarm.io/helmchart-versions: 2.7.0
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/security-bundle
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/dark.svg
         github.com/project-slug: giantswarm/security-bundle
@@ -2427,8 +2427,8 @@ metadata:
         backstage.io/kubernetes-id: skill-manager
         backstage.io/source-location: url:https://github.com/giantswarm/skill-manager
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/skill-manager/tree/main
-        giantswarm.io/helmchart-app-versions: 0.5.14
-        giantswarm.io/helmchart-versions: 0.5.14
+        giantswarm.io/helmchart-app-versions: 0.5.15
+        giantswarm.io/helmchart-versions: 0.5.15
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/skill-manager
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/skill-manager
@@ -2721,8 +2721,8 @@ metadata:
         backstage.io/kubernetes-id: workspace-manager
         backstage.io/source-location: url:https://github.com/giantswarm/workspace-manager
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/workspace-manager/tree/main
-        giantswarm.io/helmchart-app-versions: 0.17.17
-        giantswarm.io/helmchart-versions: 0.17.17
+        giantswarm.io/helmchart-app-versions: 0.17.19
+        giantswarm.io/helmchart-versions: 0.17.19
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/workspace-manager
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/workspace-manager
