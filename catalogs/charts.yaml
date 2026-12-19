@@ -515,8 +515,8 @@ metadata:
         backstage.io/kubernetes-id: azure-aks-extras
         backstage.io/source-location: url:https://github.com/giantswarm/azure-aks-extras
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/azure-aks-extras/tree/main
-        giantswarm.io/helmchart-app-versions: 0.1.0
-        giantswarm.io/helmchart-versions: 0.1.0
+        giantswarm.io/helmchart-app-versions: 0.2.0
+        giantswarm.io/helmchart-versions: 0.2.0
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/azure-aks-extras
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/azure-aks-extras
@@ -1534,7 +1534,7 @@ metadata:
         backstage.io/kubernetes-id: helm-mcp-lib
         backstage.io/source-location: url:https://github.com/giantswarm/helm-mcp-lib
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/helm-mcp-lib/tree/main
-        giantswarm.io/helmchart-versions: 0.13.0
+        giantswarm.io/helmchart-versions: 0.14.0
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/helm-mcp-lib
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/giantswarm/1/light.svg
         github.com/project-slug: giantswarm/helm-mcp-lib
@@ -2207,8 +2207,8 @@ metadata:
         backstage.io/kubernetes-id: openssf-scorecard-exporter
         backstage.io/source-location: url:https://github.com/giantswarm/openssf-scorecard-exporter
         backstage.io/techdocs-ref: url:https://github.com/giantswarm/openssf-scorecard-exporter/tree/main
-        giantswarm.io/helmchart-app-versions: 0.1.29
-        giantswarm.io/helmchart-versions: 0.1.29
+        giantswarm.io/helmchart-app-versions: 0.1.30
+        giantswarm.io/helmchart-versions: 0.1.30
         giantswarm.io/helmcharts: gsoci.azurecr.io/charts/giantswarm/openssf-scorecard-exporter
         giantswarm.io/icon-url: https://s.giantswarm.io/app-icons/openssf/2/light.png
         github.com/project-slug: giantswarm/openssf-scorecard-exporter
